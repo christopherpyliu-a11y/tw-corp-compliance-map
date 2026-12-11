@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公司法遵法規體系圖</title>
+<meta name="claude:search" content="台灣公司法務的法規體系圖：從公司法、證券交易法、企業併購法、公平交易法、金融控股公司法，到金管會子法、證交所與櫃買中心自律規範、公司應訂內規。可依公司身分（非公開發行、公開發行、興櫃、上櫃、上市、金控）與法遵主題篩選，並有可勾選的檢查清單與新制追蹤。黑白紅的時刻表式版面，像一張法規地圖或法遵檢核表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lawyer's compliance reference, dense and exact
+   IDEA a Swiss railway timetable / network board: each statute is a line, sub-rules are stops
+   PICTURE the regulation tree itself, filtered live by company status
+   COLOUR white, black, signal red for self-regulatory rules, one grey; night #0e0e0e
+   TYPE Archivo (wide, 800) + Noto Sans TC
+   LAYOUT title left, big applicable-count right, controls band, then the tree; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--red:light-dark(#e4002b,#ff5468);--g:light-dark(#6a6a6a,#a3a3a3);--ln:light-dark(#dcdcdc,#2c2c2c);--sf:light-dark(#f3f3f3,#191919)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Archivo','Noto Sans TC',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:'Archivo','Noto Sans TC',sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:10px solid var(--ink)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;margin:0 0 12px}
+.lede{max-width:62ch;margin:0;color:var(--g)}
+.tally{text-align:right;border-left:3px solid var(--red);padding-left:20px}
+.num{font-size:clamp(64px,9vw,104px);font-weight:800;margin:0;line-height:.9}
+.tally p{margin:6px 0 0;font-size:15px}
+.mix{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--g)}
+@media(max-width:700px){.hd{grid-template-columns:1fr}.tally{text-align:left}.mix{justify-content:flex-start}}
+</style>
+<header class="band top"><div class="wrap hd">
+  <div>
+    <h1>公司法遵法規體系圖</h1>
+    <p class="lede">公司法、證券交易法、併購與結合管制、金控法，到證交所與櫃買中心自律規範及公司應訂內規。選擇公司身分後，不適用的法規會淡出，檢查清單只列出需要檢查的項目。</p>
+  </div>
+  <div class="tally" aria-live="polite">
+    <p class="num" id="cnt">0</p>
+    <p id="cntl">部法規須檢查</p>
+    <div class="mix" id="mix"></div>
+  </div>
+</div></header>
+
+<style>
+.ctl{background:var(--sf);border-block:1px solid var(--ln);padding-block:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.row+.row{margin-top:12px}
+.lab{font-size:13px;font-weight:700;color:var(--g);width:5.5em;flex:none}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--ink)}
+.seg button{border:0;background:var(--bg);padding:0 16px;min-height:44px;cursor:pointer;font-weight:600;border-right:1px solid var(--ln)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--red)}
+#q{min-height:44px;font-size:16px;border:2px solid var(--ink);background:var(--bg);padding:0 12px;width:min(320px,100%)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chipset button{border:1px solid var(--ln);background:var(--bg);min-height:36px;padding:0 12px;cursor:pointer;font-size:14px}
+.chipset button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:700;box-shadow:inset 0 0 0 1px var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:14px;display:inline-block}
+@media(max-width:600px){.lab{width:100%}}
+</style>
+<section class="band ctl"><div class="wrap">
+  <div class="row"><span class="lab">公司身分</span>
+    <div class="seg" id="st" role="group" aria-label="公司身分"></div>
+    <label class="tog"><input type="checkbox" id="fhc">金融控股公司</label>
+  </div>
+  <div class="row"><span class="lab">法遵主題</span><div class="chipset" id="tp" role="group" aria-label="法遵主題"></div></div>
+  <div class="row"><span class="lab">搜尋</span><input id="q" type="search" placeholder="例如：委託書、取處、重大訊息" aria-label="搜尋法規"></div>
+  <div class="row"><span class="lab">位階圖例</span><div class="legend" id="lg"></div></div>
+</div></section>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav.tabs .wrap{display:flex;gap:0;overflow-x:auto}
+nav.tabs a{flex:none;padding:14px 18px;text-decoration:none;font-weight:700;border-bottom:4px solid transparent;margin-bottom:-2px}
+nav.tabs a[aria-current=page]{border-color:var(--red);color:var(--red)}
+.view[hidden]{display:none}
+.note{font-size:13px;color:var(--g);margin:0 0 18px;max-width:80ch}
+</style>
+<nav class="tabs" aria-label="檢視"><div class="wrap" style="padding-inline:max(5vw,16px)">
+  <a href="#map">體系圖</a><a href="#check">檢查清單</a><a href="#internal">公司內規對照</a><a href="#updates">新制追蹤</a>
+</div></nav>
+
+<style>
+.fam{display:grid;grid-template-columns:250px minmax(0,1fr);border-top:3px solid var(--ink);padding:20px 0 24px}
+.root{padding-right:22px}
+.blk{background:var(--ink);color:var(--bg);padding:14px 16px;cursor:pointer;width:100%;text-align:left;border:0;display:block}
+.blk h2{font-size:22px;margin:0 0 6px;font-weight:800}
+.blk p{margin:0;font-size:13px;opacity:.85}
+.blk.org{background:var(--bg);color:var(--ink);border:2px solid var(--red);cursor:default}
+.blk.org h2{color:var(--red)}
+.blk.dim{opacity:.3}
+.br{border-left:2px solid var(--ink)}
+.grp{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;padding:8px 0 8px 20px;position:relative}
+.grp::before{content:"";position:absolute;left:0;top:28px;width:13px;border-top:2px solid var(--ink)}
+.gl{font-weight:700;font-size:14px;padding-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.c{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:46px;padding:6px 11px;text-align:left;cursor:pointer;background:var(--bg);border:1.5px solid var(--ink);max-width:100%;transition:opacity .15s}
+.c b{font-weight:600;font-size:14.5px;line-height:1.35}
+.c i{font-style:normal;font-size:12.5px;color:var(--g)}
+.c:hover{background:var(--sf)}
+.lv-law{background:var(--ink);color:var(--bg)}
+.lv-law i{color:inherit;opacity:.75}
+.lv-admin{border-style:dashed}
+.lv-self{border-color:var(--red)}
+.lv-guide{border-color:var(--red);border-style:dashed}
+.c.ev b::after{content:" 觸發";font-size:11px;font-weight:700;color:var(--red);vertical-align:2px}
+.c.off{opacity:.26}
+.c.miss{display:none}
+.empty{color:var(--g);padding:20px 0}
+@media(max-width:780px){.fam{grid-template-columns:1fr}.root{padding:0 0 12px}.grp{grid-template-columns:1fr;gap:4px}.gl{padding-top:0}}
+</style>
+<main>
+<section class="band view" id="v-map"><div class="wrap">
+  <p class="note">點選任一法規可查看授權依據、適用對象、重點與連結。「觸發」標記者為特定交易（募資、併購、收購等）發生時才需檢查。</p>
+  <div id="tree"></div>
+</div></section>
+
+<style>
+.prog{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.bar{flex:1 1 220px;height:10px;background:var(--sf);border:1px solid var(--ln)}
+.bar span{display:block;height:100%;background:var(--red);width:0}
+.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);font-weight:700;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-size:13px;color:var(--g);font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--ln);padding:9px 10px;vertical-align:top}
+tr.h td{background:var(--sf);font-weight:800;font-size:15px;border-top:2px solid var(--ink)}
+td.ck{width:44px}
+td.ck input{width:22px;height:22px;accent-color:var(--red)}
+td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lk{cursor:pointer;text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;font-weight:600}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--ln);padding:0 6px;white-space:nowrap}
+.tag.r{border-color:var(--red);color:var(--red)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--g);font-size:12px;flex:none}.stack td:empty{display:none}.stack tr.h{border-top:2px solid var(--ink)}.stack tr.h td::before{content:none}}
+</style>
+<section class="band view" id="v-check" hidden><div class="wrap">
+  <div class="prog"><strong id="pg">0 / 0 已檢查</strong><div class="bar"><span id="pb"></span></div>
+    <button class="btn" id="cp">複製清單</button><button class="btn" id="clr">清除勾選</button></div>
+  <p class="note" id="cpmsg">勾選狀態只存在這台裝置的瀏覽器。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th></th><th>法規</th><th>位階</th><th>訂定機關</th><th>授權依據</th><th>何時檢查</th><th>最新修正</th></tr></thead><tbody id="ckb"></tbody></table></div>
+</div></section>
+
+<section class="band view" id="v-internal" hidden><div class="wrap">
+  <p class="note">以下為各法規要求或建議公司自行訂定的內部規章，以及常見的核定層級。<strong>這張對照表與「常見核定層級」欄是我依各規範整理的，並非單一法規原文；實際核定程序請以各該規範條文為準。</strong></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>公司內規</th><th>依據</th><th>常見核定層級</th><th>適用</th></tr></thead><tbody id="irb"></tbody></table></div>
+</div></section>
+
+<style>
+.ul{list-style:none;margin:0;padding:0}
+.ul li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;border-top:1px solid var(--ln);padding:16px 0}
+.ul .d{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
+.ul h3{margin:0 0 4px;font-size:17px}
+.ul p{margin:0;font-size:15px}
+.ul .s{font-size:13px;color:var(--g);margin-top:6px}
+h2.sec{font-size:26px;margin:36px 0 12px}
+@media(max-width:600px){.ul li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band view" id="v-updates" hidden><div class="wrap">
+  <p class="note">2024–2026 年影響公司法務的主要新制。日期為公布、發布或通過日；適用時點見各項說明。</p>
+  <ol class="ul" id="upd"></ol>
+  <h2 class="sec">資料庫顯示 2026 年內有修正的子法</h2>
+  <p class="note">依全國法規資料庫（115年11月27日版）之最後修正日自動列出，修正內容請點入查閱。</p>
+  <ol class="ul" id="rec"></ol>
+</div></section>
+</main>
+
+<style>
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);border-left:3px solid var(--ink);z-index:20;overflow-y:auto;padding:22px 22px 40px;transform:translateX(105%);transition:transform .2s}
+#dr.on{transform:none}
+#dr h2{font-size:24px;margin:8px 0 14px;font-stretch:100%}
+#dr dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px 12px;margin:0 0 16px;font-size:14.5px}
+#dr dt{color:var(--g);font-size:13px;padding-top:2px}
+#dr dd{margin:0}
+#dr .x{float:right;min-width:44px;min-height:44px;border:2px solid var(--ink);background:var(--bg);font-size:20px;cursor:pointer}
+#dr .k{background:var(--sf);padding:12px 14px;font-size:15px;margin-bottom:16px}
+#dr a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700}
+#sh{position:fixed;inset:0;background:rgb(0 0 0 / .35);z-index:19;display:none}
+#sh.on{display:block}
+@media(max-width:600px){#dr{top:auto;height:78vh;width:100%;border-left:0;border-top:3px solid var(--ink);transform:translateY(105%)}}
+footer{border-top:10px solid var(--ink);font-size:13px;color:var(--g)}
+footer p{margin:0 0 8px;max-width:95ch}
+</style>
+<div id="sh"></div>
+<aside id="dr" aria-hidden="true" aria-labelledby="drt"></aside>
+
+<footer class="band"><div class="wrap">
+  <p>法規名稱、授權條文、最後修正日：全國法規資料庫 115年11月27日版（2026-11-27）。證交所、櫃買中心、集保結算所規章名稱依各機構公告文件；其最新條文請至證券暨期貨法令判解查詢系統或各機構法規查詢系統查閱。</p>
+  <p>本圖範圍為公司組織、證券、併購、結合申報與金控監理；不含勞動、稅務、個人資料、營業秘密及產業特許法規。「適用對象」篩選與「公司內規對照」為整理性質，個案仍應回到條文、主管機關令釋及交易所函令判斷。</p>
+</div></footer>
+
+<script>
+{
+const M='https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=';
+const SEL='https://www.selaw.com.tw/';
+const ST=[['n','非公開發行'],['p','公開發行'],['e','興櫃'],['o','上櫃'],['t','上市']];
+const TP={reg:'設立・登記・資本',agm:'股東會・股務',brd:'董事會・委員會',dis:'財報・資訊揭露',icx:'內控・重大財務行為',fnd:'募資・證券發行',ins:'股權・內部人',mna:'併購・收購・結合',esg:'永續・誠信・資安',lst:'上市櫃・交易監理',xbd:'外資・陸資・跨境',fhc:'金控特別規範'};
+const LV={law:'法律',order:'法規命令',admin:'行政規則・公告',self:'自律規範（契約強制）',guide:'自律指引・守則'};
+const SCN={n:'非公開發行',p:'公開發行',e:'興櫃',o:'上櫃',t:'上市',f:'金控'};
+const FAM=[
+ {id:'cl',root:'cl0'},
+ {id:'se',root:'se0'},
+ {id:'tw',org:'臺灣證券交易所',sub:'上市公司適用。依證交法及有價證券上市契約第2條，上市公司負有遵守證交所章則之義務。',sc:'t'},
+ {id:'tp',org:'證券櫃檯買賣中心',sub:'上櫃、興櫃公司適用。依有價證券櫃檯買賣契約第2條所定規範具強制力。',sc:'eo'},
+ {id:'cg',org:'上市上櫃公司治理規章',sub:'證交所與櫃買中心共同訂定之守則、指引與參考範例；原則上非強制，但年報須揭露運作情形與差異，並為ESG評鑑指標。',sc:'ot'},
+ {id:'td',org:'臺灣集中保管結算所',sub:'公開發行公司股務、帳簿劃撥。',sc:'peot'},
+ {id:'ma',root:'ma0'},
+ {id:'ft',root:'ft0'},
+ {id:'ip',root:'ip0'},
+ {id:'fh',root:'fh0'},
+ {id:'pe',org:'周邊交錯法規',sub:'會計、外資陸資、員工獎酬租稅等，視交易類型檢查。',sc:'npeot'}
+];
+const N=[
+{id:'cl0',f:'cl',lv:'law',n:'公司法',au:'經濟部（公開發行公司部分事項由金管會）',sc:'npeot',t:['reg','agm','brd'],d:'2025-12-26',p:'J0080001',k:'公司組織基本法。114年12月26日增訂第387條之1：公司申請設立登記後應參加勞動權益講習，自公布後六個月施行。§20 II 財報查核、§22-1 資料申報、§177-1 電子投票等規定是常見檢查點。',ir:['articles','agmRules','dirElect']},
+{id:'cl1',f:'cl',lv:'order',n:'公司登記辦法',au:'經濟部',b:'公司法§387 I',sc:'npeot',t:['reg'],d:'2021-04-23',p:'J0080020',k:'設立、變更登記之期限與應附文件；外國公司在臺分公司登記亦依本辦法。'},
+{id:'cl2',f:'cl',lv:'order',n:'公司名稱及業務預查審核準則',au:'經濟部',b:'公司法§18 V',sc:'npeot',t:['reg'],d:'2018-11-08',p:'J0080015',ev:'設立、更名或變更所營事業時'},
+{id:'cl3',f:'cl',lv:'order',n:'公司法第二十二條之一資料申報及管理辦法',s:'§22-1 資料申報及管理辦法',au:'經濟部會同法務部',b:'公司法§22-1 III',sc:'n',t:['reg','ins'],d:'2018-10-31',p:'J0080057',k:'申報董事、監察人、經理人及持股逾10%股東之資料；變動後15日內辦理變動申報，每年3月1日至31日辦理年度申報（同年1至3月已變動申報者免）。公開發行股票之公司不適用（辦法§7）。'},
+{id:'cl4',f:'cl',lv:'order',n:'會計師查核簽證公司登記資本額辦法',au:'經濟部',b:'公司法§7 III',sc:'npeot',t:['reg'],d:'2018-11-08',p:'J0080021',ev:'設立、增減資、合併、分割、收購、股份轉換或交換登記時'},
+{id:'cl5',f:'cl',lv:'order',n:'公司登記規費收費準則',au:'經濟部',b:'公司法§438',sc:'npeot',t:['reg'],d:'2022-11-24',p:'J0080002'},
+{id:'cl6',f:'cl',lv:'order',n:'會計師查核簽證財務報表規則',s:'會計師查核簽證財務報表規則（經濟部）',au:'經濟部',b:'公司法§20 II、有限合夥法§27 III',sc:'n',t:['dis'],d:'',u:'https://law.moj.gov.tw/',k:'依公司法§20 II 應經會計師查核簽證之公司，其財報查核規範。公開發行公司另依金管會之會計師受託查核簽證財務報表規則。'},
+{id:'cl7',f:'cl',lv:'admin',n:'公司法第二十條第二項之公司資本額一定數額及一定規模（公告）',s:'§20 II 財報查核門檻公告',au:'經濟部',b:'公司法§20 II',sc:'n',t:['dis'],d:'2018-11-08',u:'https://law.moj.gov.tw/',k:'經商字第10702425340號公告：實收資本額達新臺幣3,000萬元，或未達但營業收入淨額達1億元或參加勞保員工達100人之公司，財報應先經會計師查核簽證（108會計年度起）。公開發行股票之公司，證券主管機關另有規定者不適用。'},
+{id:'cl8',f:'cl',lv:'order',n:'公開發行公司股東會議事手冊應行記載及遵行事項辦法',s:'股東會議事手冊辦法',au:'金管會',b:'公司法§177-3 II',sc:'peot',t:['agm'],d:'2025-12-19',p:'G0400123',k:'議事手冊與會議補充資料之內容及申報期限。114年12月19日修正第6條：全體上市櫃公司自115年股東常會起，議事手冊及補充資料電子檔應於開會30日前上傳。'},
+{id:'cl9',f:'cl',lv:'order',n:'關係企業合併營業報告書關係企業合併財務報表及關係報告書編製準則',s:'關係企業三書編製準則',au:'金管會',b:'公司法§369-12 III',sc:'peot',t:['dis'],d:'2000-10-17',p:'G0400052',ir:['affiliate']},
+
+{id:'se0',f:'se',lv:'law',n:'證券交易法',au:'金管會',sc:'peot',t:['fnd','dis','brd','ins'],d:'2024-08-07',p:'G0400001',k:'公開發行公司之募集發行、公司治理、資訊揭露與內部人規範的主幹。§14 V–VI：上市櫃公司年度財報應揭露薪酬資訊，並應於章程訂明以年度盈餘提撥一定比率為基層員工調整薪資或分派酬勞。§43-1 I：取得公開發行公司股份超過5%應申報公告。',ir:['articles']},
+{id:'se1',f:'se',lv:'order',n:'證券交易法施行細則',au:'金管會',b:'證交法§182-1',sc:'peot',t:['dis','ins'],d:'2012-11-23',p:'G0400002',k:'應即公告申報之重大事項、短線交易歸入權利益計算等細節。'},
+{id:'se2',f:'se',lv:'order',n:'發行人募集與發行有價證券處理準則',s:'募發準則',au:'金管會',b:'證交法§22 IV',sc:'npeot',t:['fnd'],d:'2026-06-24',p:'G0400023',ev:'現金增資、公司債、員工認股權憑證、限制員工權利新股、首次辦理公開發行或私募補辦公開發行時',k:'非公開發行公司於申報首次辦理公開發行時即適用。'},
+{id:'se3',f:'se',lv:'order',n:'發行人募集與發行海外有價證券處理準則',s:'海外有價證券處理準則',au:'金管會',b:'證交法§22 IV',sc:'peot',t:['fnd','xbd'],d:'2021-03-29',p:'G0400062',ev:'發行海外公司債、海外股票或參與發行海外存託憑證時'},
+{id:'se4',f:'se',lv:'order',n:'外國發行人募集與發行有價證券處理準則',s:'外國發行人處理準則',au:'金管會',b:'證交法§22 IV',sc:'peot',t:['fnd','xbd'],d:'2026-06-24',p:'G0400029',ev:'外國發行人（KY公司、TDR）在臺募集發行、第一上市櫃或登錄興櫃時'},
+{id:'se5',f:'se',lv:'order',n:'公司募集發行有價證券公開說明書應行記載事項準則',s:'公開說明書準則',au:'金管會',b:'證交法§30 II',sc:'npeot',t:['fnd'],d:'2023-12-29',p:'G0400019',ev:'募集發行有價證券時'},
+{id:'se6',f:'se',lv:'admin',n:'公開發行公司辦理私募有價證券應注意事項',s:'私募應注意事項',au:'金管會',b:'證交法§43-6',sc:'peot',t:['fnd'],d:'',u:SEL,ev:'辦理私募時',k:'94年10月11日訂定。股東會召集事由應說明事項、私募價格訂定、應募人選擇與資訊公開；應募人範圍另參照金管會112年9月12日金管證發字第1120383220號令。'},
+{id:'se7',f:'se',lv:'order',n:'公開發行公司發行股票及公司債券簽證規則',s:'股票及公司債券簽證規則',au:'金管會',b:'證交法§35',sc:'peot',t:['fnd','agm'],d:'2019-09-24',p:'G0400003',k:'未印製實體證券者免辦簽證（§2 II）。'},
+{id:'se8',f:'se',lv:'order',n:'證券發行人財務報告編製準則',s:'財報編製準則',au:'金管會',b:'證交法§14 II',sc:'peot',t:['dis'],d:'2026-02-06',p:'G0400050',k:'全國法規資料庫標題附註「採國際財務報導準則版本」。公開發行公司財報依本準則編製，不適用商業會計法第4、6、7章（證交法§14 II）；子公司之認定亦援用本準則。'},
+{id:'se9',f:'se',lv:'order',n:'公開發行公司年報應行記載事項準則',s:'年報準則',au:'金管會',b:'證交法§36 IV',sc:'peot',t:['dis','esg'],d:'2025-12-19',p:'G0400022',k:'上市櫃公司自115會計年度起依實收資本額分三階段適用IFRS永續揭露準則，以專章揭露永續相關財務資訊（100億元以上自115年度、50億至100億元自116年度、未達50億元自117年度）。114年12月19日修正第23條：全體上市櫃公司自115年股東常會起，年報電子檔應於股東會14日前上傳。溫室氣體盤查、確信與減碳目標另依金管會令分階段揭露。'},
+{id:'se10',f:'se',lv:'order',n:'公開發行公司財務報告及營運情形公告申報特殊適用範圍辦法',s:'財報及營運情形公告申報特殊適用範圍辦法',au:'金管會',b:'證交法§36 II',sc:'peot',t:['dis'],d:'2025-07-01',p:'G0400152'},
+{id:'se11',f:'se',lv:'order',n:'公開發行公司公開財務預測資訊處理準則',s:'財務預測處理準則',au:'金管會',b:'證交法§36-1',sc:'peot',t:['dis'],d:'2013-12-31',p:'G0400057',ev:'公開財務預測時'},
+{id:'se12',f:'se',lv:'order',n:'發行人證券商證券交易所會計主管資格條件及專業進修辦法',s:'會計主管資格及進修辦法',au:'金管會',b:'證交法§14 IV',sc:'peot',t:['dis','brd'],d:'2012-07-25',p:'G0400131'},
+{id:'se13',f:'se',lv:'order',n:'證券交易法第一百五十七條之一第五項及第六項重大消息範圍及其公開方式管理辦法',s:'重大消息範圍及公開方式管理辦法',au:'金管會',b:'證交法§157-1 V、VI',sc:'peot',t:['ins','dis'],d:'2010-12-22',p:'G0400129',k:'內線交易之「重大消息」範圍與「公開」方式；配合訂定內部重大資訊處理作業程序。',ir:['insideInfo']},
+{id:'se14',f:'se',lv:'order',n:'公開發行公司建立內部控制制度處理準則',s:'內控準則',au:'金管會',b:'證交法§14-1 II',sc:'peot',t:['icx'],d:'2024-04-22',p:'G0400045',k:'內控制度之設計與執行、內部稽核、自行評估；內控聲明書應於會計年度終了後三個月內申報（證交法§14-1 III）。設有審計委員會者，內控制度之訂定或修正應經審計委員會同意並提董事會決議。',ir:['ic']},
+{id:'se15',f:'se',lv:'order',n:'公開發行公司取得或處分資產處理準則',s:'取處準則',au:'金管會',b:'證交法§36-1',sc:'peot',t:['icx','mna'],d:'2025-07-24',p:'G0400069',k:'取得或處分資產、衍生性商品交易、合併分割收購及股份受讓之程序與公告申報。114年7月24日修正：實收資本額500億元以上公司部分公告申報門檻改以實收資本額5%計，應至遲於115年股東常會完成修正處理程序。',ir:['assetProc','derivProc']},
+{id:'se16',f:'se',lv:'order',n:'公開發行公司資金貸與及背書保證處理準則',s:'資貸背保準則',au:'金管會',b:'證交法§36-1',sc:'peot',t:['icx'],d:'2019-03-07',p:'G0400058',ir:['loanProc','guarProc']},
+{id:'se17',f:'se',lv:'order',n:'公開發行公司董事會議事辦法',s:'董事會議事辦法',au:'金管會',b:'證交法§26-3 VIII',sc:'peot',t:['brd'],d:'2024-01-11',p:'G0400127',ir:['boardRules']},
+{id:'se18',f:'se',lv:'order',n:'公開發行公司獨立董事設置及應遵循事項辦法',s:'獨立董事辦法',au:'金管會',b:'證交法§14-2 II',sc:'peot',t:['brd'],d:'2020-01-15',p:'G0400125',k:'獨立董事之專業資格、獨立性與兼任限制。上市櫃公司應設置；興櫃登錄依櫃買中心興櫃審查準則亦須設置。',ir:['idRules','dirElect']},
+{id:'se19',f:'se',lv:'order',n:'公開發行公司審計委員會行使職權辦法',s:'審計委員會辦法',au:'金管會',b:'證交法§14-4 V',sc:'peot',t:['brd','icx'],d:'2024-01-11',p:'G0400126',k:'設有審計委員會之公司適用；上市櫃公司依董事會屆期已全面設置。',ir:['acCharter']},
+{id:'se20',f:'se',lv:'order',n:'股票上市或於證券商營業處所買賣公司薪資報酬委員會設置及行使職權辦法',s:'薪資報酬委員會辦法',au:'金管會',b:'證交法§14-6 I',sc:'eot',t:['brd'],d:'2020-01-15',p:'G0400149',k:'應訂薪資報酬委員會組織規程並經董事會決議（辦法§3），成員不少於三人。條文對象為股票上市或「於證券商營業處所買賣」之公司；興櫃公司之適用請以主管機關令釋確認。',ir:['ccCharter']},
+{id:'se21',f:'se',lv:'order',n:'公開發行公司董事監察人股權成數及查核實施規則',s:'董監股權成數規則',au:'金管會',b:'證交法§26 II',sc:'peot',t:['brd','ins'],d:'2008-05-20',p:'G0400051'},
+{id:'se22',f:'se',lv:'order',n:'公開發行股票公司股務處理準則',s:'股務處理準則',au:'金管會',b:'證交法§22-1 II',sc:'peot',t:['agm'],d:'2026-03-24',p:'G0400006',k:'股東名簿、過戶、股東會（含視訊股東會）等股務作業。'},
+{id:'se23',f:'se',lv:'order',n:'公開發行公司出席股東會使用委託書規則',s:'委託書規則',au:'金管會',b:'證交法§25-1',sc:'peot',t:['agm'],d:'2026-11-12',p:'G0400056',k:'114年4月25日修正、5月17日施行：委託書徵求及相關文件須簽名蓋章者，排除電子簽章法部分規定。資料庫顯示115年11月12日再修正，請查閱最新條文。'},
+{id:'se24',f:'se',lv:'order',n:'有價證券集中保管帳簿劃撥作業辦法',s:'帳簿劃撥作業辦法',au:'金管會',b:'證交法§43 II',sc:'peot',t:['agm'],d:'2025-05-14',p:'G0400099'},
+{id:'se25',f:'se',lv:'order',n:'證券交易法第四十三條之一第一項取得股份申報辦法',s:'取得股份申報辦法（5%申報）',au:'金管會',b:'證交法§43-1 I',sc:'peot',t:['ins','mna'],d:'2024-01-30',p:'G0400161',ev:'單獨或共同取得公開發行公司已發行股份總額超過5%及其後變動時'},
+{id:'se26',f:'se',lv:'order',n:'公開收購公開發行公司有價證券管理辦法',s:'公開收購管理辦法',au:'金管會',b:'證交法§43-1 IV',sc:'peot',t:['mna','ins'],d:'2023-12-04',p:'G0400063',ev:'公開收購他公司，或成為公開收購之對象時'},
+{id:'se27',f:'se',lv:'order',n:'上市上櫃公司買回本公司股份辦法',s:'庫藏股辦法',au:'金管會',b:'證交法§28-2 III',sc:'ot',t:['ins','fnd'],d:'2026-01-22',p:'G0400061',ev:'董事會決議買回庫藏股時'},
+
+{id:'tw1',f:'tw',lv:'self',n:'臺灣證券交易所股份有限公司營業細則',s:'證交所營業細則',au:'證交所',b:'證交法、上市契約',sc:'t',t:['lst'],u:SEL,k:'上市有價證券之買賣、變更交易方法、停止買賣與終止上市等處置。'},
+{id:'tw2',f:'tw',lv:'self',n:'臺灣證券交易所股份有限公司有價證券上市審查準則',s:'上市審查準則',au:'證交所',b:'證交法、上市契約',sc:'t',t:['lst','xbd'],u:SEL,ev:'申請上市（含創新板、外國發行人第一上市）及私募補辦公開發行前申請同意函時'},
+{id:'tw3',f:'tw',lv:'self',n:'臺灣證券交易所股份有限公司有價證券上市審查準則補充規定',s:'上市審查準則補充規定',au:'證交所',b:'上市審查準則',sc:'t',t:['lst'],u:SEL,ev:'申請上市時'},
+{id:'tw4',f:'tw',lv:'self',n:'初次申請有價證券上市用之公開說明書應行記載事項準則',s:'初次上市公開說明書準則',au:'證交所',b:'證交法',sc:'t',t:['lst','fnd'],u:SEL,ev:'申請初次上市時'},
+{id:'tw5',f:'tw',lv:'self',n:'臺灣證券交易所股份有限公司對有價證券上市公司重大訊息之查證暨公開處理程序',s:'上市公司重大訊息處理程序',au:'證交所',b:'上市契約§2',sc:'t',t:['dis','ins'],u:SEL,k:'重大訊息範圍、發布時限與重大訊息說明記者會；上市公司應建立內部重大資訊處理作業程序；各季財報提董事會前應先公告董事會召開日期。',ir:['insideInfo']},
+{id:'tw6',f:'tw',lv:'self',n:'臺灣證券交易所股份有限公司對有價證券上市公司及境外指數股票型基金上市之境外基金機構資訊申報作業辦法',s:'上市公司資訊申報作業辦法',au:'證交所',b:'上市契約§2',sc:'t',t:['dis'],d:'2026-09-30',u:SEL,k:'定期申報事項與期限：財報、月營收、資金貸與與背書保證、內部人持股異動、董監酬金、年度自結財務資訊、基層員工薪資資訊等。'},
+{id:'tw7',f:'tw',lv:'self',n:'臺灣證券交易所股份有限公司上市公司董事會設置及行使職權應遵循事項要點',s:'上市公司董事會設置要點',au:'證交所',b:'上市契約§2',sc:'t',t:['brd'],u:SEL,k:'獨立董事席次：實收資本額100億元以上及金融保險業自113年起不少於董事席次1/3，其他上市公司自116年起（任期未屆滿者自屆滿時）適用。獨立董事連續任期：113年起半數以上、116年起全體不得逾三屆。另規範公司治理主管、處理董事要求之標準作業程序。',ir:['dirReqSop']},
+{id:'tw8',f:'tw',lv:'self',n:'臺灣證券交易所股份有限公司上市公司編製與申報永續報告書作業辦法',s:'上市公司永續報告書作業辦法',au:'證交所',b:'上市契約§2',sc:'t',t:['esg'],u:SEL,k:'依GRI準則編製前一年度永續報告書並依限申報；特定產業之永續指標應取得會計師確信。'},
+{id:'tw9',f:'tw',lv:'self',n:'臺灣證券交易所股份有限公司對上市公司內部控制制度查核作業程序',s:'上市公司內控查核作業程序',au:'證交所',b:'證交法、上市契約',sc:'t',t:['icx'],u:SEL,k:'證交所對上市公司內部稽核執行情形之查核，含實地查核。'},
+
+{id:'tp1',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心證券商營業處所買賣有價證券業務規則',s:'上櫃業務規則',au:'櫃買中心',b:'櫃檯買賣契約§2',sc:'o',t:['lst'],u:SEL},
+{id:'tp2',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心證券商營業處所買賣有價證券審查準則',s:'上櫃審查準則',au:'櫃買中心',b:'證交法',sc:'o',t:['lst'],u:SEL,ev:'申請上櫃時'},
+{id:'tp3',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心申請有價證券於證券商營業處所買賣之公開說明書應行記載事項準則',s:'上櫃公開說明書準則',au:'櫃買中心',b:'證交法',sc:'o',t:['lst','fnd'],u:SEL,ev:'申請上櫃時'},
+{id:'tp4',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心對有價證券上櫃公司重大訊息之查證暨公開處理程序',s:'上櫃公司重大訊息處理程序',au:'櫃買中心',b:'櫃檯買賣契約§2',sc:'o',t:['dis','ins'],u:SEL,k:'重大訊息範圍與發布時限；應建立內部重大資訊處理作業程序；資安事件造成重大損害應發布重大訊息。',ir:['insideInfo']},
+{id:'tp5',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心對有價證券上櫃公司資訊申報作業辦法',s:'上櫃公司資訊申報作業辦法',au:'櫃買中心',b:'櫃檯買賣契約§2',sc:'o',t:['dis'],u:SEL,k:'定期申報：財報、年度自結財務資訊（年度終了後75日內）、月營收、內部人就任解任與股權異動、獨立董事與董事進修資訊等。'},
+{id:'tp6',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心上櫃公司董事會設置及行使職權應遵循事項要點',s:'上櫃公司董事會設置要點',au:'櫃買中心',b:'櫃檯買賣契約§2',sc:'o',t:['brd'],u:SEL,k:'獨立董事席次與連續任期規定與上市公司相同（100億元以上及金融保險業113年起、其他上櫃公司116年起不少於1/3；連任不得逾三屆分階段適用）。',ir:['dirReqSop']},
+{id:'tp7',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心上櫃公司編製與申報永續報告書作業辦法',s:'上櫃公司永續報告書作業辦法',au:'櫃買中心',b:'櫃檯買賣契約§2',sc:'o',t:['esg'],u:SEL,k:'全體上櫃公司自114年起應於8月底前申報前一年度永續報告書；自114年1月1日起永續資訊之管理應納入內部控制制度。'},
+{id:'tp8',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心上櫃公司申請終止有價證券櫃檯買賣處理程序',s:'上櫃公司申請終止櫃檯買賣處理程序',au:'櫃買中心',b:'證交法',sc:'o',t:['lst'],u:SEL,ev:'申請終止上櫃時'},
+{id:'tp9',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心外國有價證券櫃檯買賣審查準則',s:'外國有價證券櫃檯買賣審查準則',au:'櫃買中心',b:'證交法',sc:'o',t:['lst','xbd'],u:SEL,ev:'外國發行人申請第一上櫃時'},
+{id:'tp10',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心證券商營業處所買賣興櫃股票審查準則',s:'興櫃股票審查準則',au:'櫃買中心',b:'證交法',sc:'e',t:['lst','dis','brd'],u:SEL,k:'登錄興櫃條件，含應依證交法§14-2設置獨立董事（併送公開發行者，應於登錄後六個月內設置）；興櫃公司之重大訊息亦規定於本準則（§34）；應建立內部重大資訊處理作業程序。',ir:['insideInfo','idRules']},
+{id:'tp11',f:'tp',lv:'self',n:'財團法人中華民國證券櫃檯買賣中心興櫃股票買賣辦法',s:'興櫃股票買賣辦法',au:'櫃買中心',b:'證交法',sc:'e',t:['lst'],u:SEL,k:'112年11月28日配合一般板與戰略新板整併修正；113年1月起興櫃市場回歸單一板塊。'},
+
+{id:'cg1',f:'cg',lv:'guide',n:'上市上櫃公司治理實務守則',s:'公司治理實務守則',au:'證交所・櫃買中心',sc:'ot',t:['brd','agm'],u:SEL,k:'非強制，但年報須揭露公司治理運作情形及與本守則之差異。建議董事不得於年度財報公告前30日、每季財報公告前15日之封閉期間交易公司股票。',ir:['cgCode','boardEval','agmRules']},
+{id:'cg2',f:'cg',lv:'guide',n:'上市上櫃公司誠信經營守則',s:'誠信經營守則',au:'證交所・櫃買中心',sc:'ot',t:['esg'],u:SEL,ir:['integrity']},
+{id:'cg3',f:'cg',lv:'guide',n:'上市上櫃公司永續發展實務守則',s:'永續發展實務守則',au:'證交所・櫃買中心',sc:'ot',t:['esg'],u:SEL,ir:['susCode']},
+{id:'cg4',f:'cg',lv:'guide',n:'上市上櫃公司風險管理實務守則',s:'風險管理實務守則',au:'證交所・櫃買中心',sc:'ot',t:['icx','esg'],u:SEL,ir:['riskPolicy']},
+{id:'cg5',f:'cg',lv:'guide',n:'上市上櫃公司董事進修推行要點',s:'董事進修推行要點',au:'證交所・櫃買中心',sc:'ot',t:['brd'],u:SEL,k:'董事（含獨立董事）持續進修時數：新任者至少12小時、續任者每年至少6小時。'},
+{id:'cg6',f:'cg',lv:'guide',n:'上市上櫃公司訂定道德行為準則（參考範例）',s:'道德行為準則參考範例',au:'證交所・櫃買中心',sc:'ot',t:['esg'],u:SEL,ir:['ethics']},
+{id:'cg7',f:'cg',lv:'guide',n:'上市上櫃公司資通安全管控指引',s:'資通安全管控指引',au:'證交所・櫃買中心',sc:'ot',t:['icx','esg'],u:SEL,k:'110年12月23日公告實施，113年9月修正；配合內控準則§9電腦化資訊系統控制作業。資安政策及目標由副總經理以上主管核定，指派資安專責主管及人員。',ir:['secPolicy']},
+{id:'cg8',f:'cg',lv:'guide',n:'ESG評鑑（原公司治理評鑑）',s:'ESG評鑑',au:'證交所・櫃買中心',sc:'ot',t:['esg','brd'],u:'https://cgc.twse.com.tw/',k:'115年起由公司治理評鑑轉型更名，第1屆共75項指標，分環境、社會、治理三面。'},
+{id:'cg9',f:'cg',lv:'guide',n:'公司治理相關參考範例',s:'治理參考範例（議事規則、組織規程等）',au:'證交所・櫃買中心',sc:'ot',t:['brd','agm'],u:SEL,k:'股東會議事規則、董事會議事規範、獨立董事之職責範疇規則、審計／薪資報酬／提名委員會組織規程、董事選任程序、併購特別委員會組織規程、關係企業相互間財務業務相關作業規範、董事會績效評估辦法等。',ir:['agmRules','dirElect','idRules','boardEval','affiliate']},
+
+{id:'td1',f:'td',lv:'self',n:'臺灣集中保管結算所股份有限公司業務操作辦法',s:'集保業務操作辦法',au:'集保結算所',b:'證交法§43、帳簿劃撥作業辦法',sc:'peot',t:['agm'],u:SEL,k:'帳簿劃撥、無實體登錄等股務相關作業；集保結算所並經營股東會電子投票平台。'},
+
+{id:'ma0',f:'ma',lv:'law',n:'企業併購法',au:'經濟部',sc:'npeot',t:['mna'],d:'2022-06-15',p:'J0080041',ev:'合併、收購、分割、股份轉換時',k:'§6：公開發行公司董事會決議併購前應設特別委員會，就併購計畫與交易之公平性、合理性審議並委請獨立專家；已依證交法設審計委員會者由審計委員會行之。'},
+{id:'ma1',f:'ma',lv:'order',n:'公開發行公司併購特別委員會設置及相關事項辦法',s:'併購特別委員會辦法',au:'金管會',b:'企併法§6 IV',sc:'peot',t:['mna'],d:'2016-01-04',p:'G0400155',ev:'董事會決議併購事項前',ir:['maCommittee']},
+
+{id:'ft0',f:'ft',lv:'law',n:'公平交易法',au:'公平會',sc:'npeot',t:['mna'],d:'2017-06-14',p:'J0150002',ev:'合併、取得股份或營業、共同經營、控制他事業等結合行為時',k:'§11：因結合使市占率達1/3、參與結合之一事業市占率達1/4，或銷售金額超過公告門檻者，應先申報；受理完整申報資料之日起30工作日內不得結合（得延長，最長不逾60工作日）。'},
+{id:'ft1',f:'ft',lv:'order',n:'公平交易法施行細則',au:'公平會',b:'公平法§49',sc:'npeot',t:['mna'],d:'2022-04-07',p:'J0150006'},
+{id:'ft2',f:'ft',lv:'admin',n:'事業結合應向公平交易委員會提出申報之銷售金額標準及計算方法',s:'結合申報銷售金額門檻（公告）',au:'公平會',b:'公平法§11 I③、II',sc:'npeot',t:['mna'],d:'',u:'https://law.ftc.gov.tw/',ev:'參與結合事業之上一會計年度銷售金額達門檻時',k:'公平會委員會議於2026年1月21日通過調高門檻：全球銷售金額400億元提高至500億元；國內高門檻非金融機構150億元提高至200億元、金融機構300億元提高至400億元；低門檻20億元提高至30億元。自發布日起實施，請以行政院公報公告為準。'},
+{id:'ft3',f:'ft',lv:'admin',n:'公平交易委員會對於結合申報案件之處理原則',s:'結合申報案件處理原則',au:'公平會',sc:'npeot',t:['mna'],u:'https://law.ftc.gov.tw/law/LawContent.aspx?id=FL039748'},
+{id:'ft4',f:'ft',lv:'admin',n:'公平交易委員會對於域外結合案件之處理原則',s:'域外結合案件處理原則',au:'公平會',sc:'npeot',t:['mna','xbd'],u:'https://law.ftc.gov.tw/',ev:'境外結合對我國市場可能有影響時'},
+
+{id:'ip0',f:'ip',lv:'law',n:'證券投資人及期貨交易人保護法',s:'投保法',au:'金管會',sc:'eot',t:['brd','ins'],d:'2025-07-16',p:'G0400038',k:'§10-1：投保中心發現上市、上櫃、興櫃公司董事或監察人有違反證交法等情事，得請求公司起訴或代為提起訴訟，並得訴請法院裁判解任；解任確定後三年內不得充任上市、上櫃或興櫃公司董監。'},
+
+{id:'fh0',f:'fh',lv:'law',n:'金融控股公司法',au:'金管會',sc:'f',t:['fhc'],d:'2019-01-16',p:'G0380112'},
+{id:'fh1',f:'fh',lv:'order',n:'金融控股公司發起人負責人應具備資格條件負責人兼職限制及應遵行事項準則',s:'金控負責人資格準則',au:'金管會',b:'金控法§17 I',sc:'f',t:['fhc','brd'],d:'2022-12-01',p:'G0380121'},
+{id:'fh2',f:'fh',lv:'order',n:'同一人或同一關係人持有同一金融控股公司已發行有表決權股份總數超過一定比率管理辦法',s:'金控大股東持股管理辦法',au:'金管會',b:'金控法§16 V',sc:'f',t:['fhc','ins'],d:'2009-09-07',p:'G0380128'},
+{id:'fh3',f:'fh',lv:'order',n:'金融控股公司及銀行業內部控制及稽核制度實施辦法',s:'金控及銀行業內控稽核辦法',au:'金管會',b:'金控法§51等',sc:'f',t:['fhc','icx'],d:'2026-05-06',p:'G0380218'},
+{id:'fh4',f:'fh',lv:'order',n:'金融控股公司子公司間共同行銷管理辦法',s:'子公司共同行銷管理辦法',au:'金管會',b:'金控法§43 III',sc:'f',t:['fhc'],d:'2026-08-07',p:'G0380216'},
+{id:'fh5',f:'fh',lv:'order',n:'金融控股公司投資管理辦法',s:'金控投資管理辦法',au:'金管會',b:'金控法§37 IX',sc:'f',t:['fhc','mna'],d:'2025-11-25',p:'G0380222'},
+{id:'fh6',f:'fh',lv:'order',n:'金融控股公司合併資本適足性管理辦法',s:'合併資本適足性管理辦法',au:'金管會',b:'金控法§40',sc:'f',t:['fhc'],d:'2026-08-04',p:'G0380115'},
+{id:'fh7',f:'fh',lv:'order',n:'金融控股公司財務報告編製準則',s:'金控財報編製準則',au:'金管會',b:'證交法§14 II',sc:'f',t:['fhc','dis'],d:'2026-08-18',p:'G0380197'},
+
+{id:'pe1',f:'pe',lv:'law',n:'商業會計法',au:'經濟部',sc:'npeot',t:['dis'],d:'2014-06-18',p:'J0080009'},
+{id:'pe2',f:'pe',lv:'order',n:'商業會計處理準則',au:'經濟部',b:'商業會計法§13',sc:'n',t:['dis'],d:'2026-07-03',p:'J0080010',k:'非公開發行公司之會計處理依據；公開發行公司財報另依證券發行人財務報告編製準則。'},
+{id:'pe3',f:'pe',lv:'order',n:'會計師受託查核簽證財務報表規則',s:'會計師受託查核簽證財務報表規則（金管會）',au:'金管會',b:'會計師法§11 II',sc:'peot',t:['dis'],d:'2024-02-02',p:'G0400068',k:'公開發行公司簽證會計師之查核規範；重大訊息「重要子公司」之認定亦援用本規則。'},
+{id:'pe4',f:'pe',lv:'law',n:'洗錢防制法',au:'法務部・金管會',sc:'npeot',t:['xbd','reg'],d:'2024-07-31',p:'G0380131',k:'公司開戶、交易時配合金融機構之實質受益人審查；與公司法§22-1資料申報同屬法人透明度制度。'},
+{id:'pe5',f:'pe',lv:'law',n:'外國人投資條例',au:'經濟部',sc:'npeot',t:['xbd'],d:'1997-11-19',p:'J0040002',ev:'外國人投資、增資或轉讓投資時'},
+{id:'pe6',f:'pe',lv:'law',n:'華僑回國投資條例',au:'經濟部',sc:'npeot',t:['xbd'],d:'1997-11-19',p:'J0040001',ev:'華僑投資時'},
+{id:'pe7',f:'pe',lv:'law',n:'臺灣地區與大陸地區人民關係條例',s:'兩岸人民關係條例',au:'陸委會・經濟部',sc:'npeot',t:['xbd'],d:'',p:'Q0010001',ev:'涉及陸資投資或赴陸投資時'},
+{id:'pe8',f:'pe',lv:'order',n:'大陸地區人民來臺投資許可辦法',s:'陸資來臺投資許可辦法',au:'經濟部',b:'兩岸條例§72 II、§73 III',sc:'npeot',t:['xbd'],d:'2020-12-30',p:'Q0040015',ev:'陸資投資時'},
+{id:'pe9',f:'pe',lv:'law',n:'產業創新條例',au:'經濟部',sc:'npeot',t:['fnd'],d:'2026-09-30',p:'J0040051',ev:'發放員工酬勞股票、員工認股、庫藏股轉讓員工、員工認股權憑證或限制員工權利新股時',k:'§19-1：員工獎酬股份基礎給付得選擇緩課（全年合計1,000萬元內）；公司應依規定格式送中央目的事業主管機關備查並副知稅捐稽徵機關。'}
+];
+const IR=[
+ {id:'articles',n:'公司章程',a:'股東會',x:'上市櫃公司章程應訂明以年度盈餘提撥一定比率為基層員工調整薪資或分派酬勞（證交法§14 VI）。'},
+ {id:'assetProc',n:'取得或處分資產處理程序',a:'董事會（審計委員會）通過後提股東會同意'},
+ {id:'derivProc',n:'從事衍生性商品交易處理程序',a:'納入取處程序，同上'},
+ {id:'loanProc',n:'資金貸與他人作業程序',a:'董事會（審計委員會）通過後提股東會同意'},
+ {id:'guarProc',n:'背書保證作業程序',a:'董事會（審計委員會）通過後提股東會同意'},
+ {id:'ic',n:'內部控制制度（含內部稽核實施細則、自行評估作業）',a:'審計委員會同意後提董事會決議'},
+ {id:'boardRules',n:'董事會議事規範',a:'董事會'},
+ {id:'agmRules',n:'股東會議事規則',a:'股東會'},
+ {id:'dirElect',n:'董事選任程序（董事選舉辦法）',a:'股東會'},
+ {id:'idRules',n:'獨立董事之職責範疇規則',a:'董事會'},
+ {id:'acCharter',n:'審計委員會組織規程',a:'董事會'},
+ {id:'ccCharter',n:'薪資報酬委員會組織規程',a:'董事會（辦法§3明定）'},
+ {id:'maCommittee',n:'併購特別委員會組織規程',a:'董事會（未設審計委員會者）'},
+ {id:'insideInfo',n:'內部重大資訊處理作業程序（防範內線交易）',a:'董事會'},
+ {id:'dirReqSop',n:'處理董事要求之標準作業程序',a:'董事會'},
+ {id:'cgCode',n:'公司治理實務守則',a:'董事會'},
+ {id:'boardEval',n:'董事會績效評估辦法',a:'董事會'},
+ {id:'affiliate',n:'關係企業相互間財務業務相關作業規範',a:'董事會'},
+ {id:'integrity',n:'誠信經營守則、誠信經營作業程序及行為指南',a:'董事會'},
+ {id:'ethics',n:'道德行為準則',a:'董事會'},
+ {id:'susCode',n:'永續發展實務守則',a:'董事會'},
+ {id:'riskPolicy',n:'風險管理政策與程序',a:'董事會'},
+ {id:'secPolicy',n:'資通安全政策及目標',a:'副總經理以上主管核定（指引）'}
+];
+const UP=[
+ {d:'2026-11-12',h:'委託書規則再修正',p:'全國法規資料庫顯示《公開發行公司出席股東會使用委託書規則》最後修正日為115年11月12日，準備下一次股東會前應查閱新條文。',s:'全國法規資料庫',u:M+'G0400056'},
+ {d:'2026-01-21',h:'結合申報銷售金額門檻調高',p:'全球銷售金額門檻提高至500億元；國內高門檻非金融機構200億元、金融機構400億元；低門檻30億元。自發布日起實施。',s:'經濟日報',u:'https://money.udn.com/money/story/7307/9280337'},
+ {d:'2026-01-01',h:'上市公司基層員工薪資、性別薪資與財報電子化',p:'國內上市公司自2026年起辦理證交法§14基層員工調整薪資或分派酬勞申報；實收資本額100億元以上者揭露非主管全時員工性別薪資中位數及平均數。財報及附件改以電子檔上傳；股東會年報免附紙本，須上傳可搜尋之電子檔。',s:'經濟日報（證交所九大新制）',u:'https://money.udn.com/money/story/5607/9207212'},
+ {d:'2026-01-01',h:'公司治理評鑑轉型為ESG評鑑',p:'115年為第1屆，共75項指標，分環境、社會、治理三面。',s:'KPMG《115年公開發行公司股東會應注意事項》',u:'https://assets.kpmg.com/content/dam/kpmgsites/tw/pdf/2025/12/tw-sec-meeting-2026.pdf.coredownload.inline.pdf'},
+ {d:'2025-12-26',h:'公司法增訂第387條之1',p:'公司申請設立登記後應參加政府機關或其指定非營利組織辦理之勞動權益講習；中央主管機關於網站註記參加情形。自公布後六個月施行。',s:'全國法規資料庫',u:'https://law.moj.gov.tw/News/NewsDetail.aspx?msgid=195816'},
+ {d:'2025-12-19',h:'議事手冊30日前、年報14日前上傳',p:'修正議事手冊辦法第6條及年報準則第23條：全體上市櫃公司自115年股東常會起適用，主要影響實收資本額未達20億元之公司。',s:'KPMG',u:'https://assets.kpmg.com/content/dam/kpmgsites/tw/pdf/2025/12/tw-sec-meeting-2026.pdf.coredownload.inline.pdf'},
+ {d:'2025-11-07',h:'年報專章揭露IFRS永續資訊',p:'上市櫃公司依實收資本額分三階段：100億元以上自115會計年度（116年申報）、50億至100億元自116會計年度、未達50億元自117會計年度。',s:'經濟日報',u:'https://money.udn.com/money/story/5607/9277982'},
+ {d:'2025-07-24',h:'取處準則修正',p:'實收資本額500億元以上公司，部分交易之公告申報門檻改以實收資本額5%計；應至遲於115年股東常會完成修正取處程序。',s:'KPMG',u:'https://assets.kpmg.com/content/dam/kpmgsites/tw/pdf/2025/12/tw-sec-meeting-2026.pdf.coredownload.inline.pdf'},
+ {d:'2025-04-25',h:'委託書文件排除電子簽章法部分規定',p:'委託書徵求及非屬徵求之相關書面文件，須簽名蓋章者排除電子簽章法部分規定；114年5月17日施行。',s:'KPMG',u:'https://assets.kpmg.com/content/dam/kpmgsites/tw/pdf/2025/12/tw-sec-meeting-2026.pdf.coredownload.inline.pdf'},
+ {d:'2025-01-01',h:'上櫃永續報告書與永續資訊內控',p:'全體上櫃公司自114年起應於8月底前申報前一年度永續報告書；永續資訊之管理納入內部控制制度及年度稽核計畫。',s:'旺得富（櫃買中心宣導）',u:'https://wantrich.chinatimes.com/news/20250110900603-420101'},
+ {d:'2024-01-01',h:'獨立董事席次1/3與連任上限分階段上路',p:'實收資本額100億元以上及金融保險業之上市櫃公司自113年起、其他上市櫃公司自116年起，獨立董事不少於董事席次1/3；連續任期逾三屆之限制，113年起適用於半數以上、116年起適用於全體獨立董事。',s:'KPMG',u:'https://assets.kpmg.com/content/dam/kpmgsites/tw/pdf/2025/12/tw-sec-meeting-2026.pdf.coredownload.inline.pdf'},
+ {d:'2024-01-01',h:'戰略新板併入興櫃一般板',p:'興櫃市場回歸單一板塊，並開放興櫃採簡易公開發行。證交所臺灣創新板則持續運作。',s:'數位時代',u:'https://www.bnext.com.tw/article/62752/innovation-board-2021-q3-1'}
+];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(N.map(x=>[x.id,x]));
+const FI=Object.fromEntries(FAM.map((f,i)=>[f.id,i]));
+const TK=Object.keys(TP);
+const store={get(k,d){try{const v=localStorage.getItem('twreg-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('twreg-'+k,JSON.stringify(v))}catch(e){}}};
+const st0=store.get('st','t');
+const S={st:ST.some(s=>s[0]===st0)?st0:'t',fhc:store.get('fhc',false),tp:'all',q:'',ck:store.get('ck',{})};
+const url=x=>x.p?M+x.p:(x.u||'');
+const scTxt=sc=>sc.split('').map(c=>SCN[c]).join('、');
+const ok=x=>x.sc.includes('f')?S.fhc:x.sc.includes(S.st);
+const hit=x=>{if(S.tp!=='all'&&!x.t.includes(S.tp))return false;if(!S.q)return true;const q=S.q.toLowerCase();return [x.n,x.s,x.k,x.b,x.au,x.ev].join(' ').toLowerCase().includes(q)};
+const lbl=x=>x.s||x.n;
+const dfmt=d=>d?d.replace(/-/g,'.'):'—';
+
+/* controls */
+const stEl=document.getElementById('st');
+stEl.innerHTML=ST.map(([k,v])=>`<button type="button" data-st="${k}">${v}</button>`).join('');
+const tpEl=document.getElementById('tp');
+tpEl.innerHTML=`<button type="button" data-tp="all">全部</button>`+TK.map(k=>`<button type="button" data-tp="${k}">${TP[k]}</button>`).join('');
+document.getElementById('lg').innerHTML=Object.entries(LV).map(([k,v])=>`<span><i class="sw c lv-${k}" style="min-height:0;padding:0;display:inline-block"></i>${v}</span>`).join('')+'<span><b style="color:var(--red);font-size:12px">觸發</b>特定交易時才需檢查</span>';
+const fhcEl=document.getElementById('fhc');fhcEl.checked=S.fhc;
+
+/* tree */
+function tree(){
+ const out=FAM.map(f=>{
+  const kids=N.filter(x=>x.f===f.id&&x.id!==f.root);
+  const r=f.root?byId[f.root]:null;
+  const rootOk=r?ok(r):(f.sc.includes(S.st));
+  const head=r?`<button class="blk${rootOk?'':' dim'}" data-id="${r.id}"><h2>${esc(r.n)}</h2><p>${esc(r.au)}・最新修正 ${dfmt(r.d)}</p></button>`:`<div class="blk org${rootOk?'':' dim'}"><h2>${esc(f.org)}</h2><p>${esc(f.sub)}</p></div>`;
+  const groups=TK.map(t=>{const xs=kids.filter(x=>x.t[0]===t&&hit(x));if(!xs.length)return '';return `<div class="grp"><div class="gl">${TP[t]}</div><div class="chips">${xs.map(chip).join('')}</div></div>`}).join('');
+  const none=(S.q||S.tp!=='all')&&kids.length?'沒有符合篩選條件的子法。':'本圖未另列子法，點左側方塊查看重點條文。';
+  return `<div class="fam"><div class="root">${head}</div><div class="br">${groups||`<div class="grp"><div class="gl"></div><div class="empty">${none}</div></div>`}</div></div>`;
+ }).join('');
+ document.getElementById('tree').innerHTML=out;
+}
+function chip(x){
+ const cls=['c','lv-'+x.lv,x.ev?'ev':'',ok(x)?'':'off',hit(x)?'':'miss'].join(' ');
+ const meta=[x.au,x.b].filter(Boolean).join('・');
+ return `<button class="${cls}" data-id="${x.id}" title="${esc(x.n)}"><b>${esc(lbl(x))}</b><i>${esc(meta)}</i></button>`;
+}
+
+/* tally */
+function tally(){
+ const xs=N.filter(ok);
+ document.getElementById('cnt').textContent=xs.length;
+ const name=S.st==='n'?'非公開發行公司':ST.find(s=>s[0]===S.st)[1]+'公司';
+ document.getElementById('cntl').textContent=`部法規須檢查（${name}${S.fhc?'・金控':''}）`;
+ const c={};xs.forEach(x=>c[x.lv]=(c[x.lv]||0)+1);
+ document.getElementById('mix').innerHTML=Object.keys(LV).filter(k=>c[k]).map(k=>`<span>${LV[k].replace(/（.*）/,'')} ${c[k]}</span>`).join('');
+}
+
+/* checklist */
+function check(){
+ const xs=N.filter(x=>ok(x)&&hit(x)).sort((a,b)=>TK.indexOf(a.t[0])-TK.indexOf(b.t[0])||FI[a.f]-FI[b.f]);
+ let rows='',cur='';
+ xs.forEach(x=>{
+  if(x.t[0]!==cur){cur=x.t[0];rows+=`<tr class="h"><td colspan="7">${TP[cur]}</td></tr>`}
+  rows+=`<tr><td class="ck" data-l="已檢查"><input type="checkbox" data-ck="${x.id}" aria-label="已檢查：${esc(x.n)}" ${S.ck[x.id]?'checked':''}></td><td data-l="法規"><button class="lk" data-id="${x.id}">${esc(x.n)}</button></td><td data-l="位階"><span class="tag${x.lv==='self'||x.lv==='guide'?' r':''}">${LV[x.lv].replace(/（.*）/,'')}</span></td><td data-l="訂定機關">${esc(x.au)}</td><td data-l="授權依據">${esc(x.b||'—')}</td><td data-l="何時檢查">${x.ev?esc(x.ev):'常態遵循'}</td><td class="dt" data-l="最新修正">${dfmt(x.d)}</td></tr>`;
+ });
+ document.getElementById('ckb').innerHTML=rows||'<tr><td colspan="7" class="empty">沒有符合篩選條件的法規。</td></tr>';
+ const all=N.filter(ok),done=all.filter(x=>S.ck[x.id]).length;
+ document.getElementById('pg').textContent=`${done} / ${all.length} 已檢查`;
+ document.getElementById('pb').style.width=(all.length?done/all.length*100:0)+'%';
+}
+
+/* internal rules */
+function internal(){
+ const rows=IR.map(r=>{
+  const src=N.filter(x=>(x.ir||[]).includes(r.id));
+  const app=src.some(ok);
+  const scs=[...new Set(src.flatMap(x=>x.sc.split('')))].filter(c=>c!=='f');
+  const order='npeot'.split('').filter(c=>scs.includes(c));
+  return {r,src,app,order};
+ }).filter(o=>S.tp==='all'||o.src.some(x=>x.t.includes(S.tp))).sort((a,b)=>b.app-a.app);
+ document.getElementById('irb').innerHTML=rows.map(({r,src,app,order})=>`<tr style="${app?'':'opacity:.4'}"><td data-l="公司內規"><b>${esc(r.n)}</b>${r.x?`<div style="font-size:13px;color:var(--g)">${esc(r.x)}</div>`:''}</td><td data-l="依據">${src.map(x=>`<button class="lk" data-id="${x.id}">${esc(lbl(x))}</button>`).join('、')}</td><td data-l="常見核定層級">${esc(r.a)}</td><td data-l="適用">${app?'<span class="tag r">須訂定或宜訂定</span>':'<span class="tag">目前身分不適用</span>'}<div style="font-size:12px;color:var(--g)">${esc(order.map(c=>SCN[c]).join('、'))}</div></td></tr>`).join('');
+}
+
+/* updates */
+function updates(){
+ document.getElementById('upd').innerHTML=UP.map(u=>`<li><div class="d">${dfmt(u.d)}</div><div><h3>${esc(u.h)}</h3><p>${esc(u.p)}</p><p class="s">來源：<a href="${esc(u.u)}" target="_blank" rel="noopener">${esc(u.s)}</a></p></div></li>`).join('');
+ const rec=N.filter(x=>x.d&&x.d>='2026-01-01').sort((a,b)=>b.d.localeCompare(a.d));
+ document.getElementById('rec').innerHTML=rec.map(x=>`<li><div class="d">${dfmt(x.d)}</div><div><h3><button class="lk" data-id="${x.id}">${esc(x.n)}</button></h3><p class="s">${esc(x.au)}・${esc(scTxt(x.sc))}</p></div></li>`).join('');
+}
+
+/* drawer */
+const dr=document.getElementById('dr'),sh=document.getElementById('sh');
+function showD(id){
+ const x=byId[id];if(!x)return;
+ const irs=(x.ir||[]).map(i=>IR.find(r=>r.id===i)).filter(Boolean);
+ const fam=FAM.find(f=>f.id===x.f);
+ const parent=fam.root&&fam.root!==x.id?byId[fam.root].n:(fam.org||'');
+ const u=url(x);
+ dr.innerHTML=`<button class="x" aria-label="關閉" id="drx">×</button><span class="tag${x.lv==='self'||x.lv==='guide'?' r':''}">${LV[x.lv]}</span><h2 id="drt">${esc(x.n)}</h2>
+ ${x.k?`<div class="k">${esc(x.k)}</div>`:''}
+ <dl><dt>上位規範</dt><dd>${esc(parent||'—')}</dd><dt>訂定機關</dt><dd>${esc(x.au)}</dd><dt>授權依據</dt><dd>${esc(x.b||'—')}</dd><dt>適用對象</dt><dd>${esc(scTxt(x.sc))}${ok(x)?'':'（目前身分不適用）'}</dd><dt>何時檢查</dt><dd>${x.ev?esc(x.ev):'常態遵循'}</dd><dt>法遵主題</dt><dd>${x.t.map(t=>TP[t]).join('、')}</dd><dt>最新修正</dt><dd>${dfmt(x.d)}${x.p?'（全國法規資料庫）':''}</dd>${irs.length?`<dt>對應內規</dt><dd>${irs.map(r=>esc(r.n)).join('、')}</dd>`:''}</dl>
+ ${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${x.p?'開啟全國法規資料庫條文':'前往法規查詢系統'}</a>`:''}`;
+ dr.classList.add('on');sh.classList.add('on');dr.setAttribute('aria-hidden','false');
+ document.getElementById('drx').focus();
+}
+function hideD(){dr.classList.remove('on');sh.classList.remove('on');dr.setAttribute('aria-hidden','true')}
+sh.addEventListener('click',hideD);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideD()});
+dr.addEventListener('click',e=>{if(e.target.id==='drx'){hideD();return}const b=e.target.closest('[data-id]');if(b)showD(b.dataset.id)});
+
+/* routing */
+const VIEWS=['map','check','internal','updates'];
+function route(){
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';
+ VIEWS.forEach(k=>{document.getElementById('v-'+k).hidden=k!==v});
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+}
+window.addEventListener('hashchange',route);
+
+function render(){
+ stEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===S.st));
+ tpEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tp===S.tp));
+ tree();tally();check();internal();
+}
+
+stEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.st=b.dataset.st;store.set('st',S.st);render()});
+tpEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tp=b.dataset.tp;render()});
+fhcEl.addEventListener('change',()=>{S.fhc=fhcEl.checked;store.set('fhc',S.fhc);render()});
+document.getElementById('q').addEventListener('input',e=>{S.q=e.target.value.trim();tree();check()});
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)showD(b.dataset.id)});
+document.getElementById('ckb').addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;if(e.target.checked)S.ck[id]=1;else delete S.ck[id];store.set('ck',S.ck);check()});
+document.getElementById('clr').addEventListener('click',()=>{S.ck={};store.set('ck',S.ck);check()});
+document.getElementById('cp').addEventListener('click',async()=>{
+ const xs=N.filter(ok).sort((a,b)=>TK.indexOf(a.t[0])-TK.indexOf(b.t[0])||FI[a.f]-FI[b.f]);
+ let cur='',txt=`公司法遵檢查清單（${document.getElementById('cntl').textContent.replace('部法規須檢查','').replace(/[（）]/g,'')}）\n`;
+ xs.forEach(x=>{if(x.t[0]!==cur){cur=x.t[0];txt+=`\n【${TP[cur]}】\n`}txt+=`${S.ck[x.id]?'☑':'☐'} ${x.n}（${x.au}${x.b?'；'+x.b:''}）${x.ev?'〔'+x.ev+'〕':''}\n`});
+ const m=document.getElementById('cpmsg');
+ try{await navigator.clipboard.writeText(txt);m.textContent=`已複製 ${xs.length} 項到剪貼簿。`}catch(err){m.textContent='瀏覽器拒絕寫入剪貼簿，請改用選取表格後手動複製。'}
+});
+
+updates();render();route();
+}
+</script>
+</body>
+</html>
